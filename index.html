@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Market Simulator — Trade Through History</title>
+<meta name="description" content="An interactive market simulation game: trade a real historical portfolio through the 2008 financial crisis, the 2020 COVID crash, or a calm market year, using real historical price data." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2305070b'/%3E%3Cpath d='M15 65 L30 50 L45 58 L60 35 L75 42 L88 20' stroke='%2300f0ff' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="dot" aria-hidden="true"></span>
+    <div>
+      <h1>Market Simulator</h1>
+      <div class="sub">Trade Through Real Market History</div>
+    </div>
+  </div>
+  <span class="header-clock" id="clock">--:--:--</span>
+</header>
+
+<main id="main-content">
+
+  <!-- ============ SETUP ============ -->
+  <section class="view active" id="view-setup">
+    <div class="card">
+      <h2 class="card-title">01 · Choose a historical scenario</h2>
+      <p class="card-desc">Each scenario replays real historical daily price data — not simulated or synthetic — for the exact dates shown.</p>
+      <div class="setup-grid" id="scenario-cards" role="radiogroup" aria-label="Historical scenario"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">02 · Choose your market</h2>
+      <p class="card-desc">Trade Nifty 50 constituents in Indian Rupees, or well-known global large-caps in US Dollars. Your benchmark matches your market.</p>
+      <div class="market-toggle" id="market-toggle" role="radiogroup" aria-label="Market">
+        <button data-market="IN">🇮🇳 India — Nifty 50 (₹)</button>
+        <button data-market="US">🌐 Global — S&amp;P 500 ($)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">03 · Starting capital</h2>
+      <div class="control-group">
+        <input type="number" id="capital-input" class="text-input" value="1000000" step="10000" min="10000" aria-label="Starting capital" />
+      </div>
+      <p class="card-desc" style="margin-bottom:0;">Adjustable. Defaults to ₹10,00,000 for India, $10,000 for Global.</p>
+    </div>
+
+    <div style="text-align:center; margin-top:24px;">
+      <button class="btn primary large" id="start-btn" disabled>Select a scenario and market to begin →</button>
+    </div>
+  </section>
+
+  <!-- ============ GAMEPLAY ============ -->
+  <section class="view" id="view-game">
+    <div class="game-header">
+      <div>
+        <div class="sim-date" id="sim-date">—</div>
+        <div class="sim-progress-label" id="sim-progress-label">Day 0 of 0</div>
+      </div>
+      <div class="sim-progress-wrap">
+        <div class="sim-progress-bar"><div class="sim-progress-fill" id="sim-progress-fill" style="width:0%"></div></div>
+      </div>
+      <div class="playback-controls">
+        <button class="btn" id="step-btn">Step +1d</button>
+        <button class="btn" id="step-week-btn">Step +1w</button>
+        <button class="btn primary" id="play-btn">▶ Play</button>
+        <div class="speed-select" id="speed-select">
+          <button data-speed="1" class="selected">1×</button>
+          <button data-speed="3">3×</button>
+          <button data-speed="8">8×</button>
+        </div>
+        <button class="btn" id="skip-end-btn">Skip to end »</button>
+      </div>
+    </div>
+
+    <div class="headline-ticker">
+      <span class="headline-date" id="headline-date"></span>
+      <span class="headline-text" id="headline-text">Simulation starting…</span>
+    </div>
+
+    <div class="game-grid">
+      <div>
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-label">Portfolio Value</div>
+            <div class="stat-value" id="stat-portfolio-value">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Return</div>
+            <div class="stat-value" id="stat-total-return">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">vs Benchmark</div>
+            <div class="stat-value" id="stat-vs-benchmark">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Cash</div>
+            <div class="stat-value" id="stat-cash">—</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Portfolio vs Benchmark</h2>
+          <div class="chart-wrap"><canvas id="liveChart" role="img" aria-label="Line chart of portfolio value versus benchmark value over the simulation"></canvas></div>
+          <div class="legend-row">
+            <span><span class="swatch" style="background:#00f0ff"></span>Your portfolio</span>
+            <span><span class="swatch" style="background:#d95926"></span><span id="legend-benchmark-label">Benchmark</span></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Holdings</h2>
+          <table class="data-table" id="holdings-table">
+            <thead><tr><th>Position</th><th>Shares</th><th>Price</th><th>Value</th><th>Weight</th></tr></thead>
+            <tbody id="holdings-tbody"><tr><td colspan="5" class="empty-note">All cash — no positions yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2 class="card-title">Trade</h2>
+          <div class="trade-panel">
+            <div class="trade-tabs">
+              <button class="selected buy" id="tab-buy" data-side="buy">Buy</button>
+              <button id="tab-sell" data-side="sell">Sell</button>
+            </div>
+            <select id="trade-symbol" class="select-input" aria-label="Stock to trade"></select>
+            <input type="number" id="trade-shares" class="text-input" placeholder="Number of shares" min="0" step="1" aria-label="Number of shares" />
+            <div id="trade-info" style="font-size:11px; color:var(--text-muted); font-family:var(--mono);"></div>
+            <button class="btn primary" id="execute-trade-btn" style="width:100%;">Execute trade</button>
+            <div id="trade-message" style="font-size:11px; min-height:16px;"></div>
+            <p class="legend-note" style="margin:0; font-size:10px; color:var(--text-muted);">0.05% brokerage fee applies to every trade, both directions.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Trade log</h2>
+          <div class="trade-log-wrap">
+            <table class="data-table" id="trade-log-table">
+              <thead><tr><th>Date</th><th>Side</th><th>Symbol</th><th>Shares</th><th>Value</th></tr></thead>
+              <tbody id="trade-log-tbody"><tr><td colspan="5" class="empty-note">No trades yet.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section class="view" id="view-results">
+    <div class="results-hero">
+      <div class="result-label">Final Result</div>
+      <div class="result-value" id="result-total-return">—</div>
+      <div class="result-sub" id="result-sub">—</div>
+
+      <div class="personality-badge" id="personality-badge">—</div>
+      <p class="personality-desc" id="personality-desc"></p>
+    </div>
+
+    <div class="results-stats">
+      <div class="stat-box">
+        <div class="stat-label">Final Portfolio Value</div>
+        <div class="stat-value" id="res-final-value">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Benchmark Return</div>
+        <div class="stat-value" id="res-benchmark-return">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Sharpe Ratio (rf=0)</div>
+        <div class="stat-value" id="res-sharpe">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Max Drawdown</div>
+        <div class="stat-value" id="res-drawdown">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Total Trades</div>
+        <div class="stat-value" id="res-trades">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Fees Paid</div>
+        <div class="stat-value" id="res-fees">—</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Full-period performance</h2>
+      <div class="chart-wrap"><canvas id="resultsChart" role="img" aria-label="Line chart of full-period portfolio value versus benchmark"></canvas></div>
+      <div class="legend-row">
+        <span><span class="swatch" style="background:#00f0ff"></span>Your portfolio</span>
+        <span><span class="swatch" style="background:#d95926"></span><span id="legend-benchmark-label-2">Benchmark</span></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Trade log</h2>
+      <div class="trade-log-wrap">
+        <table class="data-table" id="result-trade-log-table">
+          <thead><tr><th>Date</th><th>Side</th><th>Symbol</th><th>Shares</th><th>Value</th></tr></thead>
+          <tbody id="result-trade-log-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:24px;">
+      <button class="btn primary large" id="play-again-btn">Play again →</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer-note">
+  <strong>Market Simulator</strong> — a client-side market simulation game using real historical daily closing prices (not synthetic data), sourced once and cached as static files so the game runs with zero API calls. Trading is frictionless aside from a stated 0.05% brokerage fee; nothing here is investment advice.
+  Built with vanilla HTML/CSS/JS + <a href="https://www.chartjs.org/" target="_blank" rel="noopener">Chart.js</a>. No backend.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/metrics.js"></script>
+<script src="assets/js/simulation.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

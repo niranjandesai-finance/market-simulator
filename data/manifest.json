@@ -1,0 +1,781 @@
+{
+  "scenarios": {
+    "crisis2008": {
+      "label": "2008 Financial Crisis",
+      "benchmarks": {
+        "US": {
+          "symbol": "^GSPC",
+          "name": "S&P 500",
+          "currency": "USD",
+          "points": 440
+        },
+        "IN": {
+          "symbol": "^NSEI",
+          "name": "Nifty 50",
+          "currency": "INR",
+          "points": 423
+        }
+      },
+      "stocks": [
+        {
+          "symbol": "AAPL",
+          "name": "Apple Inc.",
+          "region": "US",
+          "currency": "USD",
+          "file": "AAPL.json",
+          "points": 440
+        },
+        {
+          "symbol": "MSFT",
+          "name": "Microsoft Corp.",
+          "region": "US",
+          "currency": "USD",
+          "file": "MSFT.json",
+          "points": 440
+        },
+        {
+          "symbol": "GOOGL",
+          "name": "Alphabet Inc.",
+          "region": "US",
+          "currency": "USD",
+          "file": "GOOGL.json",
+          "points": 440
+        },
+        {
+          "symbol": "AMZN",
+          "name": "Amazon.com Inc.",
+          "region": "US",
+          "currency": "USD",
+          "file": "AMZN.json",
+          "points": 440
+        },
+        {
+          "symbol": "JPM",
+          "name": "JPMorgan Chase & Co.",
+          "region": "US",
+          "currency": "USD",
+          "file": "JPM.json",
+          "points": 440
+        },
+        {
+          "symbol": "JNJ",
+          "name": "Johnson & Johnson",
+          "region": "US",
+          "currency": "USD",
+          "file": "JNJ.json",
+          "points": 440
+        },
+        {
+          "symbol": "WMT",
+          "name": "Walmart Inc.",
+          "region": "US",
+          "currency": "USD",
+          "file": "WMT.json",
+          "points": 440
+        },
+        {
+          "symbol": "XOM",
+          "name": "Exxon Mobil Corp.",
+          "region": "US",
+          "currency": "USD",
+          "file": "XOM.json",
+          "points": 440
+        },
+        {
+          "symbol": "PG",
+          "name": "Procter & Gamble Co.",
+          "region": "US",
+          "currency": "USD",
+          "file": "PG.json",
+          "points": 440
+        },
+        {
+          "symbol": "KO",
+          "name": "The Coca-Cola Co.",
+          "region": "US",
+          "currency": "USD",
+          "file": "KO.json",
+          "points": 440
+        },
+        {
+          "symbol": "DIS",
+          "name": "The Walt Disney Co.",
+          "region": "US",
+          "currency": "USD",
+          "file": "DIS.json",
+          "points": 440
+        },
+        {
+          "symbol": "IBM",
+          "name": "IBM Corp.",
+          "region": "US",
+          "currency": "USD",
+          "file": "IBM.json",
+          "points": 440
+        },
+        {
+          "symbol": "INTC",
+          "name": "Intel Corp.",
+          "region": "US",
+          "currency": "USD",
+          "file": "INTC.json",
+          "points": 440
+        },
+        {
+          "symbol": "HD",
+          "name": "The Home Depot Inc.",
+          "region": "US",
+          "currency": "USD",
+          "file": "HD.json",
+          "points": 440
+        },
+        {
+          "symbol": "MCD",
+          "name": "McDonald's Corp.",
+          "region": "US",
+          "currency": "USD",
+          "file": "MCD.json",
+          "points": 440
+        },
+        {
+          "symbol": "RELIANCE.NS",
+          "name": "Reliance Industries",
+          "region": "IN",
+          "currency": "INR",
+          "file": "RELIANCE_NS.json",
+          "points": 425
+        },
+        {
+          "symbol": "TCS.NS",
+          "name": "Tata Consultancy Services",
+          "region": "IN",
+          "currency": "INR",
+          "file": "TCS_NS.json",
+          "points": 425
+        },
+        {
+          "symbol": "HDFCBANK.NS",
+          "name": "HDFC Bank",
+          "region": "IN",
+          "currency": "INR",
+          "file": "HDFCBANK_NS.json",
+          "points": 425
+        },
+        {
+          "symbol": "INFY.NS",
+          "name": "Infosys",
+          "region": "IN",
+          "currency": "INR",
+          "file": "INFY_NS.json",
+          "points": 425
+        },
+        {
+          "symbol": "ICICIBANK.NS",
+          "name": "ICICI Bank",
+          "region": "IN",
+          "currency": "INR",
+          "file": "ICICIBANK_NS.json",
+          "points": 425
+        },
+        {
+          "symbol": "HINDUNILVR.NS",
+          "name": "Hindustan Unilever",
+          "region": "IN",
+          "currency": "INR",
+          "file": "HINDUNILVR_NS.json",
+          "points": 425
+        },
+        {
+          "symbol": "ITC.NS",
+          "name": "ITC Ltd.",
+          "region": "IN",
+          "currency": "INR",
+          "file": "ITC_NS.json",
+          "points": 425
+        },
+        {
+          "symbol": "SBIN.NS",
+          "name": "State Bank of India",
+          "region": "IN",
+          "currency": "INR",
+          "file": "SBIN_NS.json",
+          "points": 425
+        },
+        {
+          "symbol": "BHARTIARTL.NS",
+          "name": "Bharti Airtel",
+          "region": "IN",
+          "currency": "INR",
+          "file": "BHARTIARTL_NS.json",
+          "points": 425
+        },
+        {
+          "symbol": "KOTAKBANK.NS",
+          "name": "Kotak Mahindra Bank",
+          "region": "IN",
+          "currency": "INR",
+          "file": "KOTAKBANK_NS.json",
+          "points": 425
+        },
+        {
+          "symbol": "LT.NS",
+          "name": "Larsen & Toubro",
+          "region": "IN",
+          "currency": "INR",
+          "file": "LT_NS.json",
+          "points": 425
+        },
+        {
+          "symbol": "AXISBANK.NS",
+          "name": "Axis Bank",
+          "region": "IN",
+          "currency": "INR",
+          "file": "AXISBANK_NS.json",
+          "points": 425
+        },
+        {
+          "symbol": "MARUTI.NS",
+          "name": "Maruti Suzuki",
+          "region": "IN",
+          "currency": "INR",
+          "file": "MARUTI_NS.json",
+          "points": 425
+        },
+        {
+          "symbol": "ASIANPAINT.NS",
+          "name": "Asian Paints",
+          "region": "IN",
+          "currency": "INR",
+          "file": "ASIANPAINT_NS.json",
+          "points": 425
+        },
+        {
+          "symbol": "WIPRO.NS",
+          "name": "Wipro Ltd.",
+          "region": "IN",
+          "currency": "INR",
+          "file": "WIPRO_NS.json",
+          "points": 425
+        }
+      ]
+    },
+    "covid2020": {
+      "label": "2020 COVID Crash & Recovery",
+      "benchmarks": {
+        "US": {
+          "symbol": "^GSPC",
+          "name": "S&P 500",
+          "currency": "USD",
+          "points": 272
+        },
+        "IN": {
+          "symbol": "^NSEI",
+          "name": "Nifty 50",
+          "currency": "INR",
+          "points": 269
+        }
+      },
+      "stocks": [
+        {
+          "symbol": "AAPL",
+          "name": "Apple Inc.",
+          "region": "US",
+          "currency": "USD",
+          "file": "AAPL.json",
+          "points": 272
+        },
+        {
+          "symbol": "MSFT",
+          "name": "Microsoft Corp.",
+          "region": "US",
+          "currency": "USD",
+          "file": "MSFT.json",
+          "points": 272
+        },
+        {
+          "symbol": "GOOGL",
+          "name": "Alphabet Inc.",
+          "region": "US",
+          "currency": "USD",
+          "file": "GOOGL.json",
+          "points": 272
+        },
+        {
+          "symbol": "AMZN",
+          "name": "Amazon.com Inc.",
+          "region": "US",
+          "currency": "USD",
+          "file": "AMZN.json",
+          "points": 272
+        },
+        {
+          "symbol": "JPM",
+          "name": "JPMorgan Chase & Co.",
+          "region": "US",
+          "currency": "USD",
+          "file": "JPM.json",
+          "points": 272
+        },
+        {
+          "symbol": "JNJ",
+          "name": "Johnson & Johnson",
+          "region": "US",
+          "currency": "USD",
+          "file": "JNJ.json",
+          "points": 272
+        },
+        {
+          "symbol": "WMT",
+          "name": "Walmart Inc.",
+          "region": "US",
+          "currency": "USD",
+          "file": "WMT.json",
+          "points": 272
+        },
+        {
+          "symbol": "XOM",
+          "name": "Exxon Mobil Corp.",
+          "region": "US",
+          "currency": "USD",
+          "file": "XOM.json",
+          "points": 272
+        },
+        {
+          "symbol": "PG",
+          "name": "Procter & Gamble Co.",
+          "region": "US",
+          "currency": "USD",
+          "file": "PG.json",
+          "points": 272
+        },
+        {
+          "symbol": "KO",
+          "name": "The Coca-Cola Co.",
+          "region": "US",
+          "currency": "USD",
+          "file": "KO.json",
+          "points": 272
+        },
+        {
+          "symbol": "DIS",
+          "name": "The Walt Disney Co.",
+          "region": "US",
+          "currency": "USD",
+          "file": "DIS.json",
+          "points": 272
+        },
+        {
+          "symbol": "IBM",
+          "name": "IBM Corp.",
+          "region": "US",
+          "currency": "USD",
+          "file": "IBM.json",
+          "points": 272
+        },
+        {
+          "symbol": "INTC",
+          "name": "Intel Corp.",
+          "region": "US",
+          "currency": "USD",
+          "file": "INTC.json",
+          "points": 272
+        },
+        {
+          "symbol": "HD",
+          "name": "The Home Depot Inc.",
+          "region": "US",
+          "currency": "USD",
+          "file": "HD.json",
+          "points": 272
+        },
+        {
+          "symbol": "MCD",
+          "name": "McDonald's Corp.",
+          "region": "US",
+          "currency": "USD",
+          "file": "MCD.json",
+          "points": 272
+        },
+        {
+          "symbol": "RELIANCE.NS",
+          "name": "Reliance Industries",
+          "region": "IN",
+          "currency": "INR",
+          "file": "RELIANCE_NS.json",
+          "points": 270
+        },
+        {
+          "symbol": "TCS.NS",
+          "name": "Tata Consultancy Services",
+          "region": "IN",
+          "currency": "INR",
+          "file": "TCS_NS.json",
+          "points": 270
+        },
+        {
+          "symbol": "HDFCBANK.NS",
+          "name": "HDFC Bank",
+          "region": "IN",
+          "currency": "INR",
+          "file": "HDFCBANK_NS.json",
+          "points": 270
+        },
+        {
+          "symbol": "INFY.NS",
+          "name": "Infosys",
+          "region": "IN",
+          "currency": "INR",
+          "file": "INFY_NS.json",
+          "points": 270
+        },
+        {
+          "symbol": "HINDUNILVR.NS",
+          "name": "Hindustan Unilever",
+          "region": "IN",
+          "currency": "INR",
+          "file": "HINDUNILVR_NS.json",
+          "points": 270
+        },
+        {
+          "symbol": "ITC.NS",
+          "name": "ITC Ltd.",
+          "region": "IN",
+          "currency": "INR",
+          "file": "ITC_NS.json",
+          "points": 270
+        },
+        {
+          "symbol": "SBIN.NS",
+          "name": "State Bank of India",
+          "region": "IN",
+          "currency": "INR",
+          "file": "SBIN_NS.json",
+          "points": 270
+        },
+        {
+          "symbol": "BHARTIARTL.NS",
+          "name": "Bharti Airtel",
+          "region": "IN",
+          "currency": "INR",
+          "file": "BHARTIARTL_NS.json",
+          "points": 270
+        },
+        {
+          "symbol": "KOTAKBANK.NS",
+          "name": "Kotak Mahindra Bank",
+          "region": "IN",
+          "currency": "INR",
+          "file": "KOTAKBANK_NS.json",
+          "points": 270
+        },
+        {
+          "symbol": "LT.NS",
+          "name": "Larsen & Toubro",
+          "region": "IN",
+          "currency": "INR",
+          "file": "LT_NS.json",
+          "points": 270
+        },
+        {
+          "symbol": "AXISBANK.NS",
+          "name": "Axis Bank",
+          "region": "IN",
+          "currency": "INR",
+          "file": "AXISBANK_NS.json",
+          "points": 270
+        },
+        {
+          "symbol": "MARUTI.NS",
+          "name": "Maruti Suzuki",
+          "region": "IN",
+          "currency": "INR",
+          "file": "MARUTI_NS.json",
+          "points": 270
+        },
+        {
+          "symbol": "ASIANPAINT.NS",
+          "name": "Asian Paints",
+          "region": "IN",
+          "currency": "INR",
+          "file": "ASIANPAINT_NS.json",
+          "points": 270
+        },
+        {
+          "symbol": "ICICIBANK.NS",
+          "name": "ICICI Bank",
+          "region": "IN",
+          "currency": "INR",
+          "file": "ICICIBANK_NS.json",
+          "points": 270
+        },
+        {
+          "symbol": "WIPRO.NS",
+          "name": "Wipro Ltd.",
+          "region": "IN",
+          "currency": "INR",
+          "file": "WIPRO_NS.json",
+          "points": 270
+        }
+      ]
+    },
+    "calm2017": {
+      "label": "2017 Calm Market",
+      "benchmarks": {
+        "US": {
+          "symbol": "^GSPC",
+          "name": "S&P 500",
+          "currency": "USD",
+          "points": 250
+        },
+        "IN": {
+          "symbol": "^NSEI",
+          "name": "Nifty 50",
+          "currency": "INR",
+          "points": 246
+        }
+      },
+      "stocks": [
+        {
+          "symbol": "AAPL",
+          "name": "Apple Inc.",
+          "region": "US",
+          "currency": "USD",
+          "file": "AAPL.json",
+          "points": 250
+        },
+        {
+          "symbol": "MSFT",
+          "name": "Microsoft Corp.",
+          "region": "US",
+          "currency": "USD",
+          "file": "MSFT.json",
+          "points": 250
+        },
+        {
+          "symbol": "GOOGL",
+          "name": "Alphabet Inc.",
+          "region": "US",
+          "currency": "USD",
+          "file": "GOOGL.json",
+          "points": 250
+        },
+        {
+          "symbol": "AMZN",
+          "name": "Amazon.com Inc.",
+          "region": "US",
+          "currency": "USD",
+          "file": "AMZN.json",
+          "points": 250
+        },
+        {
+          "symbol": "JPM",
+          "name": "JPMorgan Chase & Co.",
+          "region": "US",
+          "currency": "USD",
+          "file": "JPM.json",
+          "points": 250
+        },
+        {
+          "symbol": "JNJ",
+          "name": "Johnson & Johnson",
+          "region": "US",
+          "currency": "USD",
+          "file": "JNJ.json",
+          "points": 250
+        },
+        {
+          "symbol": "WMT",
+          "name": "Walmart Inc.",
+          "region": "US",
+          "currency": "USD",
+          "file": "WMT.json",
+          "points": 250
+        },
+        {
+          "symbol": "XOM",
+          "name": "Exxon Mobil Corp.",
+          "region": "US",
+          "currency": "USD",
+          "file": "XOM.json",
+          "points": 250
+        },
+        {
+          "symbol": "PG",
+          "name": "Procter & Gamble Co.",
+          "region": "US",
+          "currency": "USD",
+          "file": "PG.json",
+          "points": 250
+        },
+        {
+          "symbol": "KO",
+          "name": "The Coca-Cola Co.",
+          "region": "US",
+          "currency": "USD",
+          "file": "KO.json",
+          "points": 250
+        },
+        {
+          "symbol": "DIS",
+          "name": "The Walt Disney Co.",
+          "region": "US",
+          "currency": "USD",
+          "file": "DIS.json",
+          "points": 250
+        },
+        {
+          "symbol": "IBM",
+          "name": "IBM Corp.",
+          "region": "US",
+          "currency": "USD",
+          "file": "IBM.json",
+          "points": 250
+        },
+        {
+          "symbol": "INTC",
+          "name": "Intel Corp.",
+          "region": "US",
+          "currency": "USD",
+          "file": "INTC.json",
+          "points": 250
+        },
+        {
+          "symbol": "HD",
+          "name": "The Home Depot Inc.",
+          "region": "US",
+          "currency": "USD",
+          "file": "HD.json",
+          "points": 250
+        },
+        {
+          "symbol": "MCD",
+          "name": "McDonald's Corp.",
+          "region": "US",
+          "currency": "USD",
+          "file": "MCD.json",
+          "points": 250
+        },
+        {
+          "symbol": "RELIANCE.NS",
+          "name": "Reliance Industries",
+          "region": "IN",
+          "currency": "INR",
+          "file": "RELIANCE_NS.json",
+          "points": 246
+        },
+        {
+          "symbol": "TCS.NS",
+          "name": "Tata Consultancy Services",
+          "region": "IN",
+          "currency": "INR",
+          "file": "TCS_NS.json",
+          "points": 246
+        },
+        {
+          "symbol": "HDFCBANK.NS",
+          "name": "HDFC Bank",
+          "region": "IN",
+          "currency": "INR",
+          "file": "HDFCBANK_NS.json",
+          "points": 246
+        },
+        {
+          "symbol": "INFY.NS",
+          "name": "Infosys",
+          "region": "IN",
+          "currency": "INR",
+          "file": "INFY_NS.json",
+          "points": 246
+        },
+        {
+          "symbol": "ICICIBANK.NS",
+          "name": "ICICI Bank",
+          "region": "IN",
+          "currency": "INR",
+          "file": "ICICIBANK_NS.json",
+          "points": 246
+        },
+        {
+          "symbol": "HINDUNILVR.NS",
+          "name": "Hindustan Unilever",
+          "region": "IN",
+          "currency": "INR",
+          "file": "HINDUNILVR_NS.json",
+          "points": 246
+        },
+        {
+          "symbol": "ITC.NS",
+          "name": "ITC Ltd.",
+          "region": "IN",
+          "currency": "INR",
+          "file": "ITC_NS.json",
+          "points": 246
+        },
+        {
+          "symbol": "SBIN.NS",
+          "name": "State Bank of India",
+          "region": "IN",
+          "currency": "INR",
+          "file": "SBIN_NS.json",
+          "points": 246
+        },
+        {
+          "symbol": "BHARTIARTL.NS",
+          "name": "Bharti Airtel",
+          "region": "IN",
+          "currency": "INR",
+          "file": "BHARTIARTL_NS.json",
+          "points": 246
+        },
+        {
+          "symbol": "KOTAKBANK.NS",
+          "name": "Kotak Mahindra Bank",
+          "region": "IN",
+          "currency": "INR",
+          "file": "KOTAKBANK_NS.json",
+          "points": 246
+        },
+        {
+          "symbol": "LT.NS",
+          "name": "Larsen & Toubro",
+          "region": "IN",
+          "currency": "INR",
+          "file": "LT_NS.json",
+          "points": 246
+        },
+        {
+          "symbol": "AXISBANK.NS",
+          "name": "Axis Bank",
+          "region": "IN",
+          "currency": "INR",
+          "file": "AXISBANK_NS.json",
+          "points": 246
+        },
+        {
+          "symbol": "MARUTI.NS",
+          "name": "Maruti Suzuki",
+          "region": "IN",
+          "currency": "INR",
+          "file": "MARUTI_NS.json",
+          "points": 246
+        },
+        {
+          "symbol": "ASIANPAINT.NS",
+          "name": "Asian Paints",
+          "region": "IN",
+          "currency": "INR",
+          "file": "ASIANPAINT_NS.json",
+          "points": 246
+        },
+        {
+          "symbol": "WIPRO.NS",
+          "name": "Wipro Ltd.",
+          "region": "IN",
+          "currency": "INR",
+          "file": "WIPRO_NS.json",
+          "points": 246
+        }
+      ]
+    }
+  }
+}
