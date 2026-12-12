@@ -6,7 +6,7 @@
   'use strict';
 
   Chart.defaults.font.family = '-apple-system, "Segoe UI", system-ui, sans-serif';
-  Chart.defaults.color = '#9fb0c3';
+  Chart.defaults.color = '#425557';
 
   const SPEED_MS = { 1: 550, 3: 220, 8: 90 };
   const WEEK_STEPS = 5;

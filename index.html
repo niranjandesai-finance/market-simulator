@@ -3,13 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Market Simulator — Trade Through History</title>
+<title>Market Simulator · Trade Through History</title>
 <meta name="description" content="An interactive market simulation game: trade a real historical portfolio through the 2008 financial crisis, the 2020 COVID crash, or a calm market year, using real historical price data." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2305070b'/%3E%3Cpath d='M15 65 L30 50 L45 58 L60 35 L75 42 L88 20' stroke='%2300f0ff' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="workspace.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
+<a class="library-link" href="/#projects">← Project library &nbsp; · &nbsp; Niranjan Desai</a>
 
 <header class="app-header">
   <div class="brand">
@@ -28,7 +30,7 @@
   <section class="view active" id="view-setup">
     <div class="card">
       <h2 class="card-title">01 · Choose a historical scenario</h2>
-      <p class="card-desc">Each scenario replays real historical daily price data — not simulated or synthetic — for the exact dates shown.</p>
+      <p class="card-desc">Choose a period to replay its daily prices. Then pick a market and set your starting balance.</p>
       <div class="setup-grid" id="scenario-cards" role="radiogroup" aria-label="Historical scenario"></div>
     </div>
 
@@ -36,8 +38,8 @@
       <h2 class="card-title">02 · Choose your market</h2>
       <p class="card-desc">Trade Nifty 50 constituents in Indian Rupees, or well-known global large-caps in US Dollars. Your benchmark matches your market.</p>
       <div class="market-toggle" id="market-toggle" role="radiogroup" aria-label="Market">
-        <button data-market="IN">🇮🇳 India — Nifty 50 (₹)</button>
-        <button data-market="US">🌐 Global — S&amp;P 500 ($)</button>
+        <button data-market="IN">🇮🇳 India · Nifty 50 (₹)</button>
+        <button data-market="US">🌐 Global · S&amp;P 500 ($)</button>
       </div>
     </div>
 
@@ -107,8 +109,8 @@
           <h2 class="card-title">Portfolio vs Benchmark</h2>
           <div class="chart-wrap"><canvas id="liveChart" role="img" aria-label="Line chart of portfolio value versus benchmark value over the simulation"></canvas></div>
           <div class="legend-row">
-            <span><span class="swatch" style="background:#00f0ff"></span>Your portfolio</span>
-            <span><span class="swatch" style="background:#d95926"></span><span id="legend-benchmark-label">Benchmark</span></span>
+            <span><span class="swatch" style="background:#204c43"></span>Your portfolio</span>
+            <span><span class="swatch" style="background:#b15013"></span><span id="legend-benchmark-label">Benchmark</span></span>
           </div>
         </div>
 
@@ -116,7 +118,7 @@
           <h2 class="card-title">Holdings</h2>
           <table class="data-table" id="holdings-table">
             <thead><tr><th>Position</th><th>Shares</th><th>Price</th><th>Value</th><th>Weight</th></tr></thead>
-            <tbody id="holdings-tbody"><tr><td colspan="5" class="empty-note">All cash — no positions yet.</td></tr></tbody>
+            <tbody id="holdings-tbody"><tr><td colspan="5" class="empty-note">All cash · no positions yet.</td></tr></tbody>
           </table>
         </div>
       </div>
@@ -131,10 +133,10 @@
             </div>
             <select id="trade-symbol" class="select-input" aria-label="Stock to trade"></select>
             <input type="number" id="trade-shares" class="text-input" placeholder="Number of shares" min="0" step="1" aria-label="Number of shares" />
-            <div id="trade-info" style="font-size:11px; color:var(--text-muted); font-family:var(--mono);"></div>
+            <div id="trade-info" style="font-size: 12px; color:var(--text-muted); font-family:var(--mono);"></div>
             <button class="btn primary" id="execute-trade-btn" style="width:100%;">Execute trade</button>
-            <div id="trade-message" style="font-size:11px; min-height:16px;"></div>
-            <p class="legend-note" style="margin:0; font-size:10px; color:var(--text-muted);">0.05% brokerage fee applies to every trade, both directions.</p>
+            <div id="trade-message" style="font-size: 12px; min-height:16px;"></div>
+            <p class="legend-note" style="margin:0; font-size: 12px; color:var(--text-muted);">0.05% brokerage fee applies to every trade, both directions.</p>
           </div>
         </div>
         <div class="card">
@@ -192,8 +194,8 @@
       <h2 class="card-title">Full-period performance</h2>
       <div class="chart-wrap"><canvas id="resultsChart" role="img" aria-label="Line chart of full-period portfolio value versus benchmark"></canvas></div>
       <div class="legend-row">
-        <span><span class="swatch" style="background:#00f0ff"></span>Your portfolio</span>
-        <span><span class="swatch" style="background:#d95926"></span><span id="legend-benchmark-label-2">Benchmark</span></span>
+        <span><span class="swatch" style="background:#204c43"></span>Your portfolio</span>
+        <span><span class="swatch" style="background:#b15013"></span><span id="legend-benchmark-label-2">Benchmark</span></span>
       </div>
     </div>
 
@@ -215,7 +217,7 @@
 </main>
 
 <footer class="footer-note">
-  <strong>Market Simulator</strong> — a client-side market simulation game using real historical daily closing prices (not synthetic data), sourced once and cached as static files so the game runs with zero API calls. Trading is frictionless aside from a stated 0.05% brokerage fee; nothing here is investment advice.
+  <strong>Market Simulator</strong> · a client-side market simulation game using real historical daily closing prices (not synthetic data), sourced once and cached as static files so the game runs with zero API calls. Trading is frictionless aside from a stated 0.05% brokerage fee; nothing here is investment advice.
   Built with vanilla HTML/CSS/JS + <a href="https://www.chartjs.org/" target="_blank" rel="noopener">Chart.js</a>. No backend.
 </footer>
 
@@ -226,5 +228,6 @@
 <script src="assets/js/simulation.js"></script>
 <script src="assets/js/charts.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="chart-access.js"></script>
 </body>
 </html>

@@ -17,8 +17,8 @@ const ChartsModule = (() => {
           {
             label: 'Your portfolio',
             data: sim.state.portfolioHistory.slice(0, upToIdx + 1),
-            borderColor: '#00f0ff',
-            backgroundColor: 'rgba(0, 240, 255, 0.08)',
+            borderColor: '#225db4',
+            backgroundColor: 'rgba(34,93,180, 0.08)',
             borderWidth: 2.5,
             pointRadius: 0,
             fill: true,
@@ -27,7 +27,7 @@ const ChartsModule = (() => {
           {
             label: `${sim.market.benchmarkName} (same capital)`,
             data: sim.state.benchmarkHistory.slice(0, upToIdx + 1),
-            borderColor: '#d95926',
+            borderColor: '#b15013',
             backgroundColor: 'transparent',
             borderWidth: 2,
             borderDash: [5, 4],
@@ -45,19 +45,19 @@ const ChartsModule = (() => {
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: '#0d1119', borderColor: '#1f2937', borderWidth: 1,
-            titleColor: '#e6edf7', bodyColor: '#9fb0c3',
+            backgroundColor: '#ffffff', borderColor: '#1f2937', borderWidth: 1,
+            titleColor: '#192e30', bodyColor: '#425557',
             callbacks: { label: (item) => `${item.dataset.label}: ${fmtCurrency(item.raw, currency, 0)}` },
           },
         },
         scales: {
           x: {
-            ticks: { color: '#6b7a8f', font: { size: 10 }, maxTicksLimit: 8 },
-            grid: { color: 'rgba(255,255,255,0.04)' },
+            ticks: { color: '#556568', font: { size: 12 }, maxTicksLimit: 8 },
+            grid: { color: 'rgba(39,64,59,0.04)' },
           },
           y: {
-            ticks: { color: '#6b7a8f', font: { size: 10 }, callback: (v) => fmtCompactCurrency(v, currency) },
-            grid: { color: 'rgba(255,255,255,0.06)' },
+            ticks: { color: '#556568', font: { size: 12 }, callback: (v) => fmtCompactCurrency(v, currency) },
+            grid: { color: 'rgba(39,64,59,0.06)' },
           },
         },
       },
